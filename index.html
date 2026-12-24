@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moundji H. | Photographie</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration de Tailwind pour les polices et couleurs personnalisées -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        anthracite: '#0f0f11',
+                        surface: '#16161a',
+                        surfaceLight: '#212126',
+                        offwhite: '#f4f4f5',
+                        muted: '#a1a1aa',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #0f0f11;
+            color: #f4f4f5;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Masquer la barre de défilement sur les filtres horizontaux mobiles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animation douce pour les éléments de la galerie */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gallery-item {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        /* Effet de zoom subtil au survol des images */
+        .photo-card img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .photo-card:hover img {
+            transform: scale(1.04);
+        }
+        .photo-overlay {
+            background: linear-gradient(to top, rgba(15, 15, 17, 0.85) 0%, rgba(15, 15, 17, 0.2) 50%, rgba(15, 15, 17, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-anthracite text-offwhite font-sans selection:bg-offwhite selection:text-anthracite">
+
+    <!-- En-tête / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-anthracite/85 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="group flex items-center space-x-2">
+                <span class="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-offwhite">Moundji H.</span>
+                <span class="text-white/20 font-light text-xl">|</span>
+                <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted group-hover:text-offwhite transition-colors">Photographie</span>
+            </a>
+
+            <!-- Navigation Desktop -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#galerie" class="text-sm uppercase tracking-widest text-muted hover:text-offwhite transition-colors">Galerie</a>
+                <a href="#a-propos" class="text-sm uppercase tracking-widest text-muted hover:text-offwhite transition-colors">À propos</a>
+                <a href="#contact" class="text-sm uppercase tracking-widest text-muted hover:text-offwhite transition-colors">Contact</a>
+                <a href="#contact" class="px-5 py-2.5 text-xs uppercase tracking-widest border border-white/20 hover:border-offwhite hover:bg-offwhite hover:text-anthracite rounded-full transition-all duration-300">
+                    Tirages & Séances
+                </a>
+            </nav>
+
+            <!-- Bouton Menu Mobile -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-muted hover:text-offwhite focus:outline-none" aria-label="Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/5 px-6 py-4 space-y-4">
+            <a href="#galerie" class="block text-sm uppercase tracking-widest text-muted hover:text-offwhite py-2">Galerie</a>
+            <a href="#a-propos" class="block text-sm uppercase tracking-widest text-muted hover:text-offwhite py-2">À propos</a>
+            <a href="#contact" class="block text-sm uppercase tracking-widest text-muted hover:text-offwhite py-2">Contact & Tirages</a>
+        </div>
+    </header>
+
+    <!-- Section Héro / Introduction -->
+    <section class="pt-36 pb-16 sm:pt-44 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-muted mb-4">Mohamed El Moundji Hemili</p>
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-offwhite leading-tight max-w-3xl mx-auto mb-6">
+            Capturer la lumière,<br class="hidden sm:inline" /> suspendre l'instant.
+        </h1>
+        <p class="text-muted text-sm sm:text-base max-w-xl mx-auto font-light leading-relaxed mb-10">
+            Une collection de paysages, de voyages et de regards saisis sur le vif. Chaque photographie raconte une atmosphère unique.
+        </p>
+
+        <!-- Bouton discret pour tester l'ajout de ses propres photos -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="#galerie" class="px-7 py-3 bg-offwhite text-anthracite text-xs uppercase tracking-widest font-medium rounded-full hover:bg-white/90 transition-all">
+                Explorer la galerie
+            </a>
+            <button id="open-upload-modal-btn" class="px-6 py-3 bg-surface border border-white/15 text-offwhite text-xs uppercase tracking-widest rounded-full hover:bg-surfaceLight hover:border-white/30 transition-all flex items-center space-x-2">
+                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                <span>Tester avec ma photo</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section Galerie -->
+    <section id="galerie" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
+        
+        <!-- Barre de filtres -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-4 border-b border-white/10">
+            <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-1" id="filter-container">
+                <button data-filter="all" class="filter-btn active px-4 py-2 text-xs uppercase tracking-widest rounded-full bg-offwhite text-anthracite font-medium transition-all whitespace-nowrap">
+                    Toutes
+                </button>
+                <button data-filter="Paysages" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest rounded-full text-muted hover:text-offwhite hover:bg-surfaceLight transition-all whitespace-nowrap">
+                    Paysages
+                </button>
+                <button data-filter="Voyages" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest rounded-full text-muted hover:text-offwhite hover:bg-surfaceLight transition-all whitespace-nowrap">
+                    Voyages
+                </button>
+                <button data-filter="Portraits" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest rounded-full text-muted hover:text-offwhite hover:bg-surfaceLight transition-all whitespace-nowrap">
+                    Portraits
+                </button>
+                <button data-filter="Noir & Blanc" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest rounded-full text-muted hover:text-offwhite hover:bg-surfaceLight transition-all whitespace-nowrap">
+                    Noir & Blanc
+                </button>
+            </div>
+            
+            <div class="text-xs text-muted tracking-wider uppercase" id="photo-count">
+                9 photographies
+            </div>
+        </div>
+
+        <!-- Grille Maçonnerie Responsive -->
+        <div id="gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            <!-- Les photos sont injectées dynamiquement par JavaScript -->
+        </div>
+
+    </section>
+
+    <!-- Section À Propos -->
+    <section id="a-propos" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto scroll-mt-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Image portrait / ambiance -->
+            <div class="md:col-span-5 relative">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" 
+                         alt="Appareil photo" 
+                         class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                         onerror="this.src='https://placehold.co/800x1000/16161a/a1a1aa?text=Moundji+H.'">
+                </div>
+                <!-- Petit badge matériel discret -->
+                <div class="hidden sm:flex items-center space-x-3 absolute -bottom-5 -right-5 bg-surfaceLight border border-white/10 px-5 py-3.5 rounded-xl shadow-2xl">
+                    <i data-lucide="camera" class="w-5 h-5 text-offwhite"></i>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-widest text-muted">Boîtier principal</p>
+                        <p class="text-sm font-medium text-offwhite">Nikon D7100</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Texte de présentation -->
+            <div class="md:col-span-7 space-y-6">
+                <p class="text-xs uppercase tracking-[0.25em] text-muted">À propos</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-offwhite font-normal leading-snug">
+                    La photographie comme carnet de mémoire et regard sur le monde.
+                </h2>
+                <div class="space-y-4 text-muted font-light leading-relaxed text-sm sm:text-base">
+                    <p>
+                        Je suis <strong class="text-offwhite font-normal">Mohamed El Moundji Hemili</strong>, photographe passionné. Mon approche repose sur la patience, l'observation des lumières naturelles et la recherche d'émotions sincères, qu'il s'agisse d'un paysage silencieux au lever du jour ou de l'énergie d'une rue inconnue.
+                    </p>
+                    <p>
+                        Équipé de mon <strong class="text-offwhite font-normal">Nikon D7100</strong> et de mon fidèle objectif <strong class="text-offwhite font-normal">18-105mm</strong>, j'explore aussi bien la richesse des couleurs que la force intemporelle du noir et blanc.
+                    </p>
+                </div>
+
+                <!-- Chiffres clés / Équipement -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-offwhite">D7100</p>
+                        <p class="text-xs text-muted mt-1">Boîtier Reflex</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-offwhite">18-105</p>
+                        <p class="text-xs text-muted mt-1">Objectif mm</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-offwhite">RAW</p>
+                        <p class="text-xs text-muted mt-1">Développement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact & Tirages -->
+    <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto scroll-mt-20">
+        <div class="bg-surface border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <p class="text-xs uppercase tracking-[0.25em] text-muted mb-3">Contact & Tirages</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-offwhite font-normal mb-4">
+                    Discutons d'un projet ou d'un tirage
+                </h2>
+                <p class="text-sm text-muted font-light">
+                    Vous souhaitez acquérir un tirage d'art numéroté, réserver une séance photo ou simplement échanger ? Laissez-moi un message.
+                </p>
+            </div>
+
+            <form id="contact-form" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-xs uppercase tracking-widest text-muted mb-2">Nom complet</label>
+                        <input type="text" id="name" required placeholder="Votre nom"
+                               class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/20 focus:outline-none focus:border-white/40 transition-colors">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-xs uppercase tracking-widest text-muted mb-2">Email</label>
+                        <input type="email" id="email" required placeholder="vous@exemple.com"
+                               class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/20 focus:outline-none focus:border-white/40 transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="subject" class="block text-xs uppercase tracking-widest text-muted mb-2">Objet de la demande</label>
+                    <select id="subject" class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-3 text-sm text-offwhite focus:outline-none focus:border-white/40 transition-colors">
+                        <option value="tirage">Commander un tirage d'art</option>
+                        <option value="seance">Réserver une séance photo</option>
+                        <option value="licence">Collaboration / Utilisation d'une photo</option>
+                        <option value="autre">Autre question</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="message" class="block text-xs uppercase tracking-widest text-muted mb-2">Message</label>
+                    <textarea id="message" rows="4" required placeholder="Précisez la photo concernée, le format souhaité ou votre projet..."
+                              class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/20 focus:outline-none focus:border-white/40 transition-colors resize-none"></textarea>
+                </div>
+
+                <div class="text-center pt-2">
+                    <button type="submit" class="w-full sm:w-auto px-10 py-3.5 bg-offwhite text-anthracite text-xs uppercase tracking-widest font-medium rounded-full hover:bg-white/90 transition-all inline-flex items-center justify-center space-x-2">
+                        <span>Envoyer le message</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Message de confirmation discret -->
+            <div id="form-success" class="hidden mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-sm text-center">
+                Merci pour votre message ! Il a bien été enregistré (mode démonstration).
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="border-t border-white/5 py-10 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="font-serif text-lg text-offwhite">Moundji H. | Photographie</p>
+                <p class="text-xs text-muted mt-1">© <span id="year"></span> Mohamed El Moundji Hemili. Tous droits réservés.</p>
+            </div>
+            <div class="flex items-center space-x-5 text-muted">
+                <a href="#" class="hover:text-offwhite transition-colors" aria-label="Instagram">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="#contact" class="hover:text-offwhite transition-colors" aria-label="Email">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox (Visionneuse plein écran) -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-anthracite/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 opacity-0 transition-opacity duration-300">
+        <!-- Barre supérieure -->
+        <div class="flex items-center justify-between w-full max-w-7xl mx-auto z-10">
+            <div class="text-xs uppercase tracking-widest text-muted" id="lightbox-counter">1 / 9</div>
+            <button id="lightbox-close" class="p-2.5 rounded-full bg-surfaceLight/80 text-offwhite hover:bg-white hover:text-anthracite transition-all" aria-label="Fermer (Échap)">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Zone centrale image + navigation -->
+        <div class="relative flex-1 flex items-center justify-center my-4 min-h-0 w-full max-w-7xl mx-auto">
+            <!-- Bouton Précédent -->
+            <button id="lightbox-prev" class="absolute left-0 sm:left-4 z-10 p-3 rounded-full bg-surfaceLight/70 text-offwhite hover:bg-offwhite hover:text-anthracite transition-all backdrop-blur-md" aria-label="Précédent">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+
+            <!-- Image agrandie -->
+            <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl select-none transition-opacity duration-300">
+
+            <!-- Bouton Suivant -->
+            <button id="lightbox-next" class="absolute right-0 sm:right-4 z-10 p-3 rounded-full bg-surfaceLight/70 text-offwhite hover:bg-offwhite hover:text-anthracite transition-all backdrop-blur-md" aria-label="Suivant">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Barre inférieure : Titre, Lieu et EXIF -->
+        <div class="w-full max-w-4xl mx-auto bg-surface/90 border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-md">
+            <div>
+                <h3 id="lightbox-title" class="font-serif text-lg sm:text-xl text-offwhite">Titre de la photo</h3>
+                <p id="lightbox-location" class="text-xs text-muted flex items-center gap-1.5 mt-0.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    <span>Lieu</span>
+                </p>
+            </div>
+            <!-- Bloc EXIF discret -->
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-muted font-mono bg-anthracite/60 px-4 py-2.5 rounded-xl border border-white/5">
+                <span class="flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5 text-offwhite/70"></i><span id="exif-camera">Nikon D7100</span></span>
+                <span id="exif-lens">18-105mm</span>
+                <span id="exif-aperture">f/5.6</span>
+                <span id="exif-shutter">1/250s</span>
+                <span id="exif-iso">ISO 100</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal d'ajout de photo locale (Test client-side) -->
+    <div id="upload-modal" class="fixed inset-0 z-50 hidden bg-anthracite/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-surface border border-white/10 rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl relative">
+            <button id="close-upload-modal" class="absolute top-5 right-5 p-2 text-muted hover:text-offwhite transition-colors" aria-label="Fermer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <h3 class="font-serif text-2xl text-offwhite mb-2">Ajouter une photo</h3>
+            <p class="text-xs text-muted mb-6">Prévisualisez l'un de vos propres clichés directement dans votre galerie (traitement 100 % local dans votre navigateur).</p>
+
+            <form id="upload-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-muted mb-2">Fichier image</label>
+                    <input type="file" id="upload-file" accept="image/*" required
+                           class="w-full text-xs text-muted file:mr-4 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-offwhite file:text-anthracite hover:file:bg-white/90 cursor-pointer bg-anthracite rounded-xl border border-white/10 p-1.5">
+                </div>
+                <div>
+                    <label for="upload-title" class="block text-xs uppercase tracking-widest text-muted mb-1.5">Titre</label>
+                    <input type="text" id="upload-title" required placeholder="Ex: Coucher de soleil sur la baie"
+                           class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-2.5 text-sm text-offwhite focus:outline-none focus:border-white/40">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="upload-category" class="block text-xs uppercase tracking-widest text-muted mb-1.5">Catégorie</label>
+                        <select id="upload-category" class="w-full bg-anthracite border border-white/10 rounded-xl px-3 py-2.5 text-sm text-offwhite focus:outline-none focus:border-white/40">
+                            <option value="Paysages">Paysages</option>
+                            <option value="Voyages">Voyages</option>
+                            <option value="Portraits">Portraits</option>
+                            <option value="Noir & Blanc">Noir & Blanc</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="upload-location" class="block text-xs uppercase tracking-widest text-muted mb-1.5">Lieu</label>
+                        <input type="text" id="upload-location" placeholder="Ex: Alger, France..."
+                               class="w-full bg-anthracite border border-white/10 rounded-xl px-3 py-2.5 text-sm text-offwhite focus:outline-none focus:border-white/40">
+                    </div>
+                </div>
+                <button type="submit" class="w-full mt-2 py-3 bg-offwhite text-anthracite text-xs uppercase tracking-widest font-medium rounded-full hover:bg-white/90 transition-all">
+                    Ajouter à la galerie
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialisation des icônes Lucide
+        lucide.createIcons();
+
+        // Mise à jour de l'année dans le pied de page
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Données de la galerie (Photos d'exemple haute qualité Unsplash)
+        let photos = [
+            {
+                id: 1,
+                title: "Brume dorée sur les crêtes",
+                category: "Paysages",
+                location: "Alpes, France",
+                src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/160s", iso: "ISO 100" }
+            },
+            {
+                id: 2,
+                title: "Silence de la rue",
+                category: "Noir & Blanc",
+                location: "Paris, France",
+                src: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/500s", iso: "ISO 400" }
+            },
+            {
+                id: 3,
+                title: "Dunes infinies au crépuscule",
+                category: "Voyages",
+                location: "Sahara",
+                src: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/9", shutter: "1/320s", iso: "ISO 100" }
+            },
+            {
+                id: 4,
+                title: "Regard en lumière naturelle",
+                category: "Portraits",
+                location: "Lyon, France",
+                src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.3", shutter: "1/200s", iso: "ISO 200" }
+            },
+            {
+                id: 5,
+                title: "Côte sauvage et vagues",
+                category: "Paysages",
+                location: "Bretagne, France",
+                src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/11", shutter: "1/60s", iso: "ISO 100" }
+            },
+            {
+                id: 6,
+                title: "Ombres architecturales",
+                category: "Noir & Blanc",
+                location: "Marseille, France",
+                src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/7.1", shutter: "1/400s", iso: "ISO 200" }
+            },
+            {
+                id: 7,
+                title: "Ruelles aux couleurs chaudes",
+                category: "Voyages",
+                location: "Méditerranée",
+                src: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 160" }
+            },
+            {
+                id: 8,
+                title: "Portrait urbain",
+                category: "Portraits",
+                location: "Paris, France",
+                src: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/320s", iso: "ISO 250" }
+            },
+            {
+                id: 9,
+                title: "L'heure bleue en altitude",
+                category: "Paysages",
+                location: "Savoie, France",
+                src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
+                exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/125s", iso: "ISO 100" }
+            }
+        ];
+
+        let currentFilter = 'all';
+        let filteredPhotos = [...photos];
+        let currentLightboxIndex = 0;
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        const photoCount = document.getElementById('photo-count');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // Fonction d'affichage de la galerie
+        function renderGallery(filter = 'all') {
+            currentFilter = filter;
+            filteredPhotos = filter === 'all' ? [...photos] : photos.filter(p => p.category === filter);
+
+            galleryGrid.innerHTML = '';
+            photoCount.textContent = `${filteredPhotos.length} photographie${filteredPhotos.length > 1 ? 's' : ''}`;
+
+            if (filteredPhotos.length === 0) {
+                galleryGrid.innerHTML = `<div class="col-span-full text-center py-20 text-muted text-sm">Aucune photo dans cette catégorie pour le moment.</div>`;
+                return;
+            }
+
+            filteredPhotos.forEach((photo, index) => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item break-inside-avoid mb-6';
+                item.style.animationDelay = `${index * 0.05}s`;
+
+                item.innerHTML = `
+                    <div class="photo-card group relative rounded-xl overflow-hidden bg-surface border border-white/5 cursor-pointer" data-index="${index}">
+                        <img src="${photo.src}" alt="${photo.title}" loading="lazy"
+                             class="w-full h-auto object-cover block"
+                             onerror="this.src='https://placehold.co/800x600/16161a/a1a1aa?text=Photo'">
+                        <!-- Superposition au survol -->
+                        <div class="photo-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-offwhite/70 mb-1">${photo.category}</span>
+                            <h3 class="font-serif text-lg text-offwhite leading-snug">${photo.title}</h3>
+                            <p class="text-xs text-muted mt-1 flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                                ${photo.location}
+                            </p>
+                        </div>
+                    </div>
+                `;
+
+                item.querySelector('.photo-card').addEventListener('click', () => openLightbox(index));
+                galleryGrid.appendChild(item);
+            });
+
+            // Re-rendre les icônes Lucide injectées dynamiquement
+            lucide.createIcons();
+        }
+
+        // Gestion des filtres
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-offwhite', 'text-anthracite', 'font-medium');
+                    b.classList.add('text-muted', 'hover:text-offwhite', 'hover:bg-surfaceLight');
+                });
+                btn.classList.add('bg-offwhite', 'text-anthracite', 'font-medium');
+                btn.classList.remove('text-muted', 'hover:text-offwhite', 'hover:bg-surfaceLight');
+
+                renderGallery(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Gestion de la Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxLocation = document.getElementById('lightbox-location').querySelector('span');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const exifCamera = document.getElementById('exif-camera');
+        const exifLens = document.getElementById('exif-lens');
+        const exifAperture = document.getElementById('exif-aperture');
+        const exifShutter = document.getElementById('exif-shutter');
+        const exifIso = document.getElementById('exif-iso');
+
+        function updateLightboxContent() {
+            const photo = filteredPhotos[currentLightboxIndex];
+            if (!photo) return;
+
+            lightboxImg.style.opacity = '0.3';
+            setTimeout(() => {
+                lightboxImg.src = photo.src;
+                lightboxImg.alt = photo.title;
+                lightboxTitle.textContent = photo.title;
+                lightboxLocation.textContent = photo.location;
+                lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${filteredPhotos.length}`;
+
+                exifCamera.textContent = photo.exif.camera;
+                exifLens.textContent = photo.exif.lens;
+                exifAperture.textContent = photo.exif.aperture;
+                exifShutter.textContent = photo.exif.shutter;
+                exifIso.textContent = photo.exif.iso;
+
+                lightboxImg.style.opacity = '1';
+            }, 120);
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            // Petit délai pour déclencher la transition d'opacité
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function showPrevPhoto() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function showNextPhoto() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-prev').addEventListener('click', (e) => { e.stopPropagation(); showPrevPhoto(); });
+        document.getElementById('lightbox-next').addEventListener('click', (e) => { e.stopPropagation(); showNextPhoto(); });
+
+        // Fermeture en cliquant sur l'arrière-plan
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Navigation au clavier (Échap, flèches gauche/droite)
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrevPhoto();
+            if (e.key === 'ArrowRight') showNextPhoto();
+        });
+
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Gestion du formulaire de contact (Simulation côté client)
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 6000);
+        });
+
+        // Gestion du modal d'ajout de photo locale
+        const uploadModal = document.getElementById('upload-modal');
+        const openUploadBtn = document.getElementById('open-upload-modal-btn');
+        const closeUploadBtn = document.getElementById('close-upload-modal');
+        const uploadForm = document.getElementById('upload-form');
+
+        openUploadBtn.addEventListener('click', () => {
+            uploadModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeUploadModal() {
+            uploadModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        closeUploadBtn.addEventListener('click', closeUploadModal);
+        uploadModal.addEventListener('click', (e) => {
+            if (e.target === uploadModal) closeUploadModal();
+        });
+
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fileInput = document.getElementById('upload-file');
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const title = document.getElementById('upload-title').value.trim() || 'Sans titre';
+            const category = document.getElementById('upload-category').value;
+            const location = document.getElementById('upload-location').value.trim() || 'Non précisé';
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const newPhoto = {
+                    id: Date.now(),
+                    title: title,
+                    category: category,
+                    location: location,
+                    src: event.target.result,
+                    exif: {
+                        camera: "Nikon D7100",
+                        lens: "18-105mm",
+                        aperture: "f/5.6",
+                        shutter: "1/250s",
+                        iso: "ISO 100"
+                    }
+                };
+
+                // Ajouter au début du tableau et réafficher la galerie
+                photos.unshift(newPhoto);
+                
+                // Basculer sur "Toutes" ou la catégorie de la photo ajoutée
+                const targetFilter = (currentFilter === 'all' || currentFilter === category) ? currentFilter : 'all';
+                filterBtns.forEach(b => {
+                    const isActive = b.getAttribute('data-filter') === targetFilter;
+                    b.classList.toggle('bg-offwhite', isActive);
+                    b.classList.toggle('text-anthracite', isActive);
+                    b.classList.toggle('font-medium', isActive);
+                    b.classList.toggle('text-muted', !isActive);
+                });
+
+                renderGallery(targetFilter);
+                uploadForm.reset();
+                closeUploadModal();
+
+                // Faire défiler doucement vers la galerie pour voir la nouvelle photo
+                document.getElementById('galerie').scrollIntoView({ behavior: 'smooth' });
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Premier rendu au chargement
+        renderGallery('all');
+    </script>
+</body>
+</html>
+
