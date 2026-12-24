@@ -15,11 +15,11 @@
                         serif: ['Playfair Display', 'Georgia', 'serif'],
                     },
                     colors: {
-                        anthracite: '#0f0f11',
-                        surface: '#16161a',
-                        surfaceLight: '#212126',
-                        offwhite: '#f4f4f5',
-                        muted: '#a1a1aa',
+                        anthracite: '#1f0609',
+                        surface: '#2d0b10',
+                        surfaceLight: '#3c1016',
+                        offwhite: '#f8f5f2',
+                        muted: '#cbb6b9',
                     }
                 }
             }
@@ -33,8 +33,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
-            background-color: #0f0f11;
-            color: #f4f4f5;
+            background-color: #1f0609;
+            color: #f8f5f2;
             -webkit-font-smoothing: antialiased;
         }
         @keyframes fadeIn {
@@ -51,18 +51,18 @@
             transform: scale(1.05);
         }
         .album-overlay {
-            background: linear-gradient(to top, rgba(15, 15, 17, 0.92) 0%, rgba(15, 15, 17, 0.35) 50%, rgba(15, 15, 17, 0) 100%);
+            background: linear-gradient(to top, rgba(31, 6, 9, 0.92) 0%, rgba(31, 6, 9, 0.35) 50%, rgba(31, 6, 9, 0) 100%);
         }
     </style>
 </head>
 <body class="bg-anthracite text-offwhite font-sans selection:bg-offwhite selection:text-anthracite">
 
     <!-- En-tête / Navigation -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-anthracite/85 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+    <header class="fixed top-0 left-0 right-0 z-40 bg-anthracite/85 backdrop-blur-md border-b border-white/10 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#" class="group flex items-center space-x-2">
                 <span class="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-offwhite">Moundji H.</span>
-                <span class="text-white/20 font-light text-xl">|</span>
+                <span class="text-white/25 font-light text-xl">|</span>
                 <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted group-hover:text-offwhite transition-colors">Photographie</span>
             </a>
 
@@ -70,7 +70,7 @@
                 <a href="#recents" class="text-sm uppercase tracking-widest text-muted hover:text-offwhite transition-colors">Récents</a>
                 <a href="#albums" class="text-sm uppercase tracking-widest text-muted hover:text-offwhite transition-colors">Albums</a>
                 <a href="#a-propos" class="text-sm uppercase tracking-widest text-muted hover:text-offwhite transition-colors">À propos</a>
-                <a href="#contact" class="px-5 py-2.5 text-xs uppercase tracking-widest border border-white/20 hover:border-offwhite hover:bg-offwhite hover:text-anthracite rounded-full transition-all duration-300">
+                <a href="#contact" class="px-5 py-2.5 text-xs uppercase tracking-widest border border-white/25 hover:border-offwhite hover:bg-offwhite hover:text-anthracite rounded-full transition-all duration-300">
                     Contact
                 </a>
             </nav>
@@ -81,7 +81,7 @@
         </div>
 
         <!-- Menu Mobile Déroulant -->
-        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/5 px-6 py-4 space-y-4">
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/10 px-6 py-4 space-y-4">
             <a href="#recents" class="block text-sm uppercase tracking-widest text-muted hover:text-offwhite py-2">Récents</a>
             <a href="#albums" class="block text-sm uppercase tracking-widest text-muted hover:text-offwhite py-2">Albums</a>
             <a href="#a-propos" class="block text-sm uppercase tracking-widest text-muted hover:text-offwhite py-2">À propos</a>
@@ -102,7 +102,7 @@
 
     <!-- Section Récents (3 derniers albums, même taille 4/3) -->
     <section id="recents" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
-        <div class="flex items-end justify-between mb-6 pb-3 border-b border-white/10">
+        <div class="flex items-end justify-between mb-6 pb-3 border-b border-white/15">
             <div>
                 <p class="text-[11px] uppercase tracking-[0.25em] text-muted mb-1">Sélection</p>
                 <h2 class="font-serif text-2xl sm:text-3xl text-offwhite font-normal">Albums récents</h2>
@@ -172,13 +172,13 @@
     <section id="a-propos" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto scroll-mt-20">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div class="md:col-span-5 relative">
-                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-white/10">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-white/15">
                     <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80"
                          alt="Appareil photo"
                          class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                         onerror="this.src='https://placehold.co/800x1000/16161a/a1a1aa?text=Moundji+H.'">
+                         onerror="this.src='https://placehold.co/800x1000/2d0b10/cbb6b9?text=Moundji+H.'">
                 </div>
-                <div class="hidden sm:flex items-center space-x-3 absolute -bottom-5 -right-5 bg-surfaceLight border border-white/10 px-5 py-3.5 rounded-xl shadow-2xl">
+                <div class="hidden sm:flex items-center space-x-3 absolute -bottom-5 -right-5 bg-surfaceLight border border-white/15 px-5 py-3.5 rounded-xl shadow-2xl">
                     <i data-lucide="camera" class="w-5 h-5 text-offwhite"></i>
                     <div>
                         <p class="text-[11px] uppercase tracking-widest text-muted">Boîtier principal</p>
@@ -201,7 +201,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15">
                     <div>
                         <p class="font-serif text-xl sm:text-2xl text-offwhite">D7100</p>
                         <p class="text-xs text-muted mt-1">Boîtier Reflex</p>
@@ -221,7 +221,7 @@
 
     <!-- Section Contact & Tirages -->
     <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto scroll-mt-20">
-        <div class="bg-surface border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl">
+        <div class="bg-surface border border-white/15 rounded-3xl p-8 sm:p-12 shadow-2xl">
             <div class="text-center max-w-xl mx-auto mb-10">
                 <p class="text-xs uppercase tracking-[0.25em] text-muted mb-3">Contact & Tirages</p>
                 <h2 class="font-serif text-3xl sm:text-4xl text-offwhite font-normal mb-4">
@@ -237,18 +237,18 @@
                     <div>
                         <label for="name" class="block text-xs uppercase tracking-widest text-muted mb-2">Nom complet</label>
                         <input type="text" id="name" required placeholder="Votre nom"
-                               class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/20 focus:outline-none focus:border-white/40 transition-colors">
+                               class="w-full bg-anthracite border border-white/15 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/25 focus:outline-none focus:border-white/50 transition-colors">
                     </div>
                     <div>
                         <label for="email" class="block text-xs uppercase tracking-widest text-muted mb-2">Email</label>
                         <input type="email" id="email" required placeholder="vous@exemple.com"
-                               class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/20 focus:outline-none focus:border-white/40 transition-colors">
+                               class="w-full bg-anthracite border border-white/15 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/25 focus:outline-none focus:border-white/50 transition-colors">
                     </div>
                 </div>
 
                 <div>
                     <label for="subject" class="block text-xs uppercase tracking-widest text-muted mb-2">Objet de la demande</label>
-                    <select id="subject" class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-3 text-sm text-offwhite focus:outline-none focus:border-white/40 transition-colors">
+                    <select id="subject" class="w-full bg-anthracite border border-white/15 rounded-xl px-4 py-3 text-sm text-offwhite focus:outline-none focus:border-white/50 transition-colors">
                         <option value="tirage">Commander un tirage d'art</option>
                         <option value="seance">Réserver une séance photo</option>
                         <option value="licence">Collaboration / Utilisation d'une photo</option>
@@ -259,7 +259,7 @@
                 <div>
                     <label for="message" class="block text-xs uppercase tracking-widest text-muted mb-2">Message</label>
                     <textarea id="message" rows="4" required placeholder="Précisez la photo concernée, le format souhaité ou votre projet..."
-                              class="w-full bg-anthracite border border-white/10 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/20 focus:outline-none focus:border-white/40 transition-colors resize-none"></textarea>
+                              class="w-full bg-anthracite border border-white/15 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-white/25 focus:outline-none focus:border-white/50 transition-colors resize-none"></textarea>
                 </div>
 
                 <div class="text-center pt-2">
@@ -277,7 +277,7 @@
     </section>
 
     <!-- Pied de page -->
-    <footer class="border-t border-white/5 py-10 px-4 sm:px-6 lg:px-8 mt-12">
+    <footer class="border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 mt-12">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-center sm:text-left">
                 <p class="font-serif text-lg text-offwhite">Moundji H. | Photographie</p>
@@ -300,7 +300,7 @@
         <div class="flex items-center justify-between w-full max-w-7xl mx-auto z-10">
             <div>
                 <p id="lightbox-album-name" class="text-[11px] uppercase tracking-[0.2em] text-muted">Album</p>
-                <div class="text-xs text-offwhite font-medium" id="lightbox-counter">1 / 3</div>
+                <div class="text-xs text-offwhite font-medium" id="lightbox-counter">1 / 1</div>
             </div>
             <button id="lightbox-close" class="p-2.5 rounded-full bg-surfaceLight/80 text-offwhite hover:bg-white hover:text-anthracite transition-all" aria-label="Fermer (Échap)">
                 <i data-lucide="x" class="w-5 h-5"></i>
@@ -322,12 +322,11 @@
 
         <!-- Infos + EXIF + Bandeau des miniatures de l'album -->
         <div class="w-full max-w-5xl mx-auto space-y-3">
-            <!-- Miniatures de toutes les photos de l'album ouvert -->
             <div id="lightbox-thumbs" class="flex items-center justify-center gap-2 overflow-x-auto pb-1">
                 <!-- Injecté par JS -->
             </div>
 
-            <div class="bg-surface/90 border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-md">
+            <div class="bg-surface/90 border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-md">
                 <div>
                     <h3 id="lightbox-title" class="font-serif text-lg sm:text-xl text-offwhite">Titre</h3>
                     <p id="lightbox-location" class="text-xs text-muted flex items-center gap-1.5 mt-0.5">
@@ -335,7 +334,7 @@
                         <span>Lieu</span>
                     </p>
                 </div>
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-muted font-mono bg-anthracite/60 px-4 py-2.5 rounded-xl border border-white/5">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-muted font-mono bg-anthracite/70 px-4 py-2.5 rounded-xl border border-white/10">
                     <span class="flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5 text-offwhite/70"></i><span id="exif-camera">Nikon D7100</span></span>
                     <span id="exif-lens">18-105mm</span>
                     <span id="exif-aperture">f/5.6</span>
@@ -351,135 +350,89 @@
         document.getElementById('year').textContent = new Date().getFullYear();
 
         // ============================================================
-        // TES ALBUMS :
-        // Chaque bloc = 1 album avec :
-        //   - cover : la photo principale affichée sur la carte
-        //   - photos : toutes les photos qu'on voit quand on clique
+        // TES ALBUMS (reliés aux fichiers dans ton dossier images/)
+        // Pour ajouter d'autres photos à une ville, ajoute simplement
+        // un nouveau bloc { title: "...", src: "images/...", exif: {...} }
+        // dans le tableau "photos" de la ville correspondante.
         // ============================================================
         const albums = [
             {
                 id: "wroclaw-2026",
-                title: "Wrocław en automne",
+                title: "Wrocław",
                 location: "Wrocław, Pologne",
                 category: "Voyages",
                 year: 2026,
                 date: "2026-11-24",
-                cover: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=85",
+                cover: "images/Moundji_a_Wrocław.webp",
                 photos: [
                     {
-                        title: "Reflets sur l'Oder",
-                        src: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/7.1", shutter: "1/250s", iso: "ISO 100" }
-                    },
-                    {
-                        title: "Architecture de la place",
-                        src: "https://images.unsplash.com/photo-1519197924294-4ba991a11128?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/320s", iso: "ISO 100" }
-                    },
-                    {
-                        title: "Soirée d'hiver",
-                        src: "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/60s", iso: "ISO 800" }
+                        title: "Wrocław — Photo principale",
+                        src: "images/Moundji_a_Wrocław.webp",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     }
                 ]
             },
             {
                 id: "vienne-2026",
-                title: "Marchés & lumières",
+                title: "Vienne",
                 location: "Vienne, Autriche",
                 category: "Voyages",
                 year: 2026,
                 date: "2026-11-21",
-                cover: "https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=1200&q=85",
+                cover: "images/Moundji_a_Vienne.webp",
                 photos: [
                     {
-                        title: "Façades impériales",
-                        src: "https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=1200&q=85",
+                        title: "Vienne — Photo principale",
+                        src: "images/Moundji_a_Vienne.webp",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/125s", iso: "ISO 400" }
-                    },
-                    {
-                        title: "Rues illuminées",
-                        src: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.0", shutter: "1/100s", iso: "ISO 640" }
                     }
                 ]
             },
             {
                 id: "paris-2026",
-                title: "Silence de la rue",
+                title: "Paris",
                 location: "Paris, France",
-                category: "Noir & Blanc",
+                category: "Voyages",
                 year: 2026,
                 date: "2026-10-15",
-                cover: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=85",
+                cover: "images/Moundji_a_Paris.webp",
                 photos: [
                     {
-                        title: "Perspective urbaine",
-                        src: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/500s", iso: "ISO 400" }
-                    },
-                    {
-                        title: "Ombres sur les quais",
-                        src: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/6.3", shutter: "1/250s", iso: "ISO 200" }
+                        title: "Paris — Photo principale",
+                        src: "images/Moundji_a_Paris.webp",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/320s", iso: "ISO 200" }
                     }
                 ]
             },
             {
-                id: "biskra-2026",
-                title: "Dunes & soleil couchant",
-                location: "Biskra, Algérie",
+                id: "londres-2026",
+                title: "Londres",
+                location: "Londres, Royaume-Uni",
                 category: "Voyages",
                 year: 2026,
-                date: "2026-08-06",
-                cover: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=85",
+                date: "2026-08-01",
+                cover: "images/Moundji_a_Londres.webp",
                 photos: [
                     {
-                        title: "Dunes infinies",
-                        src: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/9", shutter: "1/320s", iso: "ISO 100" }
-                    },
-                    {
-                        title: "Lumières du sud",
-                        src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/250s", iso: "ISO 100" }
+                        title: "Londres — Photo principale",
+                        src: "images/Moundji_a_Londres.webp",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/7.1", shutter: "1/250s", iso: "ISO 160" }
                     }
                 ]
             },
             {
-                id: "edimbourg-2026",
-                title: "Brume écossaise",
-                location: "Édimbourg, Royaume-Uni",
-                category: "Paysages",
-                year: 2026,
-                date: "2026-04-18",
-                cover: "https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&fit=crop&w=1200&q=85",
-                photos: [
-                    {
-                        title: "Matin sur la vieille ville",
-                        src: "https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/200s", iso: "ISO 160" }
-                    },
-                    {
-                        title: "Collines et ciel bas",
-                        src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/160s", iso: "ISO 100" }
-                    }
-                ]
-            },
-            {
-                id: "lisbonne-2025",
-                title: "Ruelles en pente",
-                location: "Lisbonne, Portugal",
+                id: "berlin-2026",
+                title: "Berlin",
+                location: "Berlin, Allemagne",
                 category: "Voyages",
-                year: 2025,
-                date: "2025-09-14",
-                cover: "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=1200&q=85",
+                year: 2026,
+                date: "2026-05-15",
+                cover: "images/Moundji_a_Berlin.webp",
                 photos: [
                     {
-                        title: "Lumières chaudes",
-                        src: "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=1200&q=85",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 160" }
+                        title: "Berlin — Photo principale",
+                        src: "images/Moundji_a_Berlin.webp",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/200s", iso: "ISO 100" }
                     }
                 ]
             }
@@ -532,20 +485,18 @@
             const countLabel = `${count} photo${count > 1 ? 's' : ''}`;
 
             wrapper.innerHTML = `
-                <div class="group relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-surface border border-white/10 cursor-pointer shadow-lg">
+                <div class="group relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-surface border border-white/15 cursor-pointer shadow-lg">
                     <img src="${album.cover}" alt="${album.title}" loading="lazy"
                          class="w-full h-full object-cover block"
-                         onerror="this.src='https://placehold.co/800x600/16161a/a1a1aa?text=Album'">
+                         onerror="this.src='https://placehold.co/800x600/2d0b10/cbb6b9?text=${encodeURIComponent(album.title)}'">
 
-                    <!-- Badge nombre de photos -->
-                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-anthracite/75 backdrop-blur-md border border-white/15 text-[11px] text-offwhite flex items-center gap-1.5">
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-anthracite/80 backdrop-blur-md border border-white/15 text-[11px] text-offwhite flex items-center gap-1.5">
                         <i data-lucide="layers" class="w-3 h-3"></i>
                         <span>${countLabel}</span>
                     </div>
 
-                    <!-- Infos visibles en permanence en bas de la carte -->
                     <div class="album-overlay absolute inset-0 flex flex-col justify-end p-5">
-                        <span class="text-[10px] uppercase tracking-[0.2em] text-offwhite/75 mb-1">${album.category} · ${album.year}</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-offwhite/80 mb-1">${album.category} · ${album.year}</span>
                         <h3 class="font-serif text-xl text-offwhite leading-snug">${album.title}</h3>
                         <p class="text-xs text-muted mt-1 flex items-center gap-1">
                             <i data-lucide="map-pin" class="w-3 h-3"></i>
