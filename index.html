@@ -335,9 +335,9 @@
             <div class="comic-book-spread border border-white/15 rounded-2xl p-5 sm:p-8 lg:p-10">
                 <p class="text-xs text-muted mb-6 flex items-center gap-2">
                     <i data-lucide="book-open" class="w-4 h-4"></i>
-                    <span id="comic-subtitle">Cliquez sur une case pour l'ouvrir en plein écran.</span>
+                    <span id="comic-subtitle">Survolez pour voir le titre, cliquez pour ouvrir en plein écran.</span>
                 </p>
-                <div id="comic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[260px]">
+                <div id="comic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[270px]">
                     <!-- Injecté par JS -->
                 </div>
             </div>
@@ -406,68 +406,72 @@
                 date: "2026-12-20",
                 cover: "images/Moundji_a_Berlin.webp",
                 photos: [
+                    // Planche 1 : Ouverture + Cathédrale
                     {
-                        title: "Berlin — Couverture",
+                        title: "Couverture",
                         src: "images/Moundji_a_Berlin.webp",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/200s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #2",
+                        title: "Berliner Dom sur la Spree",
                         src: "DSC_4896_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #3",
+                        title: "Coupole du Dom",
                         src: "DSC_4929_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
+                    // Planche 2 : Architecture classique
                     {
-                        title: "Berlin #4",
+                        title: "Colonnades dorées",
                         src: "DSC_4945_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #5",
+                        title: "Porte de Brandebourg",
+                        src: "DSC_5008_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    // Planche 3 : Triptyque sombre & N&B
+                    {
+                        title: "Mémorial",
                         src: "DSC_4951_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #6",
+                        title: "Rayons d'ombre",
                         src: "DSC_4953_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #7",
+                        title: "Passages",
                         src: "DSC_4998_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
+                    // Planche 4 : Berlin moderne & la Spree
                     {
-                        title: "Berlin #8",
-                        src: "DSC_5008_treated.jpg",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
-                    },
-                    {
-                        title: "Berlin #9",
+                        title: "Pont sur la Spree",
                         src: "DSC_5028_trated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #10",
+                        title: "Fernsehturm",
                         src: "DSC_5030_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #11",
+                        title: "Verre & reflets",
                         src: "DSC_5034_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #12",
+                        title: "Lumières du fleuve",
                         src: "DSC_5054_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     },
                     {
-                        title: "Berlin #13",
+                        title: "Horizon berlinois",
                         src: "DSC_5058_treated.jpg",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     }
@@ -483,7 +487,7 @@
                 cover: "images/Moundji_a_Wrocław.webp",
                 photos: [
                     {
-                        title: "Wrocław — Photo principale",
+                        title: "Wrocław — Couverture",
                         src: "images/Moundji_a_Wrocław.webp",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
                     }
@@ -499,7 +503,7 @@
                 cover: "images/Moundji_a_Vienne.webp",
                 photos: [
                     {
-                        title: "Vienne — Photo principale",
+                        title: "Vienne — Couverture",
                         src: "images/Moundji_a_Vienne.webp",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/125s", iso: "ISO 400" }
                     }
@@ -515,7 +519,7 @@
                 cover: "images/Moundji_a_Paris.webp",
                 photos: [
                     {
-                        title: "Paris — Photo principale",
+                        title: "Paris — Couverture",
                         src: "images/Moundji_a_Paris.webp",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/320s", iso: "ISO 200" }
                     }
@@ -531,7 +535,7 @@
                 cover: "images/Moundji_a_Londres.webp",
                 photos: [
                     {
-                        title: "Londres — Photo principale",
+                        title: "Londres — Couverture",
                         src: "images/Moundji_a_Londres.webp",
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/7.1", shutter: "1/250s", iso: "ISO 160" }
                     }
@@ -655,7 +659,7 @@
         });
 
         // ============================================================
-        // VUE 1 : LIVRE / PLANCHE DE BD
+        // VUE 1 : LIVRE / PLANCHE DE BD (disposition narrative variée)
         // ============================================================
         const comicModal = document.getElementById('comic-modal');
         const comicTitle = document.getElementById('comic-title');
@@ -667,28 +671,33 @@
             currentAlbum = album;
             comicTitle.textContent = album.title;
             comicLocation.textContent = `${album.location} · ${album.year}`;
-            comicSubtitle.textContent = `${album.photos.length} case${album.photos.length > 1 ? 's' : ''} — cliquez sur une photo pour l'ouvrir en plein écran.`;
+            comicSubtitle.textContent = `${album.photos.length} case${album.photos.length > 1 ? 's' : ''} — survolez pour voir le titre, cliquez pour ouvrir en plein écran.`;
 
             comicGrid.innerHTML = '';
             album.photos.forEach((photo, idx) => {
                 const panel = document.createElement('div');
-                // Effet de rythme façon planche de BD sur grand écran
                 let spanClass = '';
+
                 if (idx === 0 && album.photos.length >= 2) {
+                    // Grande case d'ouverture (2x2)
                     spanClass = 'lg:col-span-2 lg:row-span-2';
-                } else if (idx % 5 === 3) {
-                    spanClass = 'sm:col-span-2';
+                } else if (idx === 3 && album.photos.length >= 5) {
+                    // Case panoramique gauche (2x1) — Architecture classique
+                    spanClass = 'sm:col-span-2 lg:col-span-2';
+                } else if (idx === 8 && album.photos.length >= 10) {
+                    // Case panoramique gauche (2x1) — Pont sur la Spree
+                    spanClass = 'sm:col-span-2 lg:col-span-2';
                 }
 
                 panel.className = `comic-panel relative overflow-hidden bg-surface cursor-pointer group ${spanClass}`;
                 panel.innerHTML = `
                     <img src="${photo.src}" alt="${photo.title}" loading="lazy"
-                         class="w-full h-full object-cover block"
+                         class="w-full h-full object-cover object-center block"
                          onerror="this.src='https://placehold.co/800x600/2d0b10/cbb6b9?text=${encodeURIComponent(photo.title)}'">
-                    <span class="absolute top-3 left-3 bg-offwhite text-anthracite font-mono text-[11px] font-semibold px-2 py-0.5 shadow">
+                    <span class="absolute top-3 left-3 bg-offwhite text-anthracite font-mono text-[11px] font-semibold px-2 py-0.5 shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         #${idx + 1}
                     </span>
-                    <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between pointer-events-none">
+                    <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <span class="bg-anthracite/90 border border-offwhite/80 text-offwhite text-xs sm:text-sm font-serif px-3 py-1.5 shadow-lg">
                             ${photo.title}
                         </span>
