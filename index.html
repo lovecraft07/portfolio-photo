@@ -53,7 +53,11 @@
         .album-overlay {
             background: linear-gradient(to top, rgba(31, 6, 9, 0.92) 0%, rgba(31, 6, 9, 0.35) 50%, rgba(31, 6, 9, 0) 100%);
         }
-        /* Style des cases façon bande dessinée */
+        /* Effet livre ouvert / planche BD */
+        .comic-book-spread {
+            background: linear-gradient(90deg, rgba(24,4,7,0.95) 0%, rgba(45,11,16,0.92) 48%, rgba(10,1,2,0.95) 50%, rgba(45,11,16,0.92) 52%, rgba(24,4,7,0.95) 100%);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
         .comic-panel {
             border: 3px solid #f8f5f2;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
@@ -61,7 +65,7 @@
         }
         .comic-panel:hover {
             transform: translateY(-4px) scale(1.015);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
         }
         .comic-panel img {
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -112,7 +116,7 @@
             Capturer la lumière,<br class="hidden sm:inline" /> suspendre l'instant.
         </h1>
         <p class="text-muted text-sm sm:text-base max-w-xl mx-auto font-light leading-relaxed">
-            Cliquez sur une destination pour ouvrir sa planche photo façon bande dessinée.
+            Cliquez sur une destination pour ouvrir son livre photo façon bande dessinée.
         </p>
     </section>
 
@@ -310,7 +314,7 @@
         </div>
     </footer>
 
-    <!-- VUE 1 : PLANCHE BD DE L'ALBUM (s'ouvre quand on clique sur un album) -->
+    <!-- VUE 1 : LIVRE / PLANCHE BD DE L'ALBUM -->
     <div id="comic-modal" class="fixed inset-0 z-40 hidden bg-anthracite/98 backdrop-blur-xl overflow-y-auto opacity-0 transition-opacity duration-300">
         <!-- Barre du haut sticky -->
         <div class="sticky top-0 z-20 bg-anthracite/90 backdrop-blur-md border-b border-white/10">
@@ -321,24 +325,26 @@
                 </div>
                 <button id="comic-close" class="px-4 py-2 rounded-full bg-surfaceLight border border-white/20 text-offwhite hover:bg-offwhite hover:text-anthracite text-xs uppercase tracking-widest flex items-center gap-2 transition-all">
                     <i data-lucide="x" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">Fermer</span>
+                    <span class="hidden sm:inline">Fermer le livre</span>
                 </button>
             </div>
         </div>
 
-        <!-- Grille de la planche BD -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <p class="text-xs text-muted mb-6 flex items-center gap-2">
-                <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
-                <span id="comic-subtitle">Cliquez sur une case pour l'ouvrir en plein écran.</span>
-            </p>
-            <div id="comic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[260px]">
-                <!-- Injecté par JS -->
+        <!-- Double page du livre BD -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="comic-book-spread border border-white/15 rounded-2xl p-5 sm:p-8 lg:p-10">
+                <p class="text-xs text-muted mb-6 flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span id="comic-subtitle">Cliquez sur une case pour l'ouvrir en plein écran.</span>
+                </p>
+                <div id="comic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[260px]">
+                    <!-- Injecté par JS -->
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- VUE 2 : LIGHTBOX PLEIN ÉCRAN (s'ouvre quand on clique sur une case de la BD) -->
+    <!-- VUE 2 : LIGHTBOX PLEIN ÉCRAN (quand on clique sur une case de la BD) -->
     <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 opacity-0 transition-opacity duration-300">
         <!-- Barre du haut -->
         <div class="flex items-center justify-between w-full max-w-7xl mx-auto z-10">
@@ -389,10 +395,79 @@
 
         // ============================================================
         // TES ALBUMS (reliés aux fichiers dans ton dossier images/)
-        // Pour ajouter d'autres photos dans la planche BD d'une ville,
-        // ajoute simplement un nouveau bloc dans le tableau "photos".
         // ============================================================
         const albums = [
+            {
+                id: "berlin-2026",
+                title: "Moundji à Berlin",
+                location: "Berlin, Allemagne",
+                category: "Voyages",
+                year: 2026,
+                date: "2026-12-20",
+                cover: "images/Moundji_a_Berlin.webp",
+                photos: [
+                    {
+                        title: "Berlin — Couverture",
+                        src: "images/Moundji_a_Berlin.webp",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/200s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #2",
+                        src: "images/DSC_4896_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #3",
+                        src: "images/DSC_4910_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #4",
+                        src: "images/DSC_4912_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #5",
+                        src: "images/DSC_4927_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #6",
+                        src: "images/DSC_4929_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #7",
+                        src: "images/DSC_4939_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #8",
+                        src: "images/DSC_4945_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #9",
+                        src: "images/DSC_4951_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #10",
+                        src: "images/DSC_4953_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #11",
+                        src: "images/DSC_4984_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    },
+                    {
+                        title: "Berlin #12",
+                        src: "images/DSC_4998_treated.jpg",
+                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/5.6", shutter: "1/250s", iso: "ISO 100" }
+                    }
+                ]
+            },
             {
                 id: "wroclaw-2026",
                 title: "Wrocław",
@@ -456,22 +531,6 @@
                         exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/7.1", shutter: "1/250s", iso: "ISO 160" }
                     }
                 ]
-            },
-            {
-                id: "berlin-2026",
-                title: "Berlin",
-                location: "Berlin, Allemagne",
-                category: "Voyages",
-                year: 2026,
-                date: "2026-05-15",
-                cover: "images/Moundji_a_Berlin.webp",
-                photos: [
-                    {
-                        title: "Berlin — Photo principale",
-                        src: "images/Moundji_a_Berlin.webp",
-                        exif: { camera: "Nikon D7100", lens: "18-105mm", aperture: "f/8", shutter: "1/200s", iso: "ISO 100" }
-                    }
-                ]
             }
         ];
 
@@ -526,7 +585,7 @@
                          onerror="this.src='https://placehold.co/800x600/2d0b10/cbb6b9?text=${encodeURIComponent(album.title)}'">
 
                     <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-anthracite/80 backdrop-blur-md border border-white/15 text-[11px] text-offwhite flex items-center gap-1.5">
-                        <i data-lucide="layout-grid" class="w-3 h-3"></i>
+                        <i data-lucide="book-open" class="w-3 h-3"></i>
                         <span>${countLabel}</span>
                     </div>
 
@@ -591,7 +650,7 @@
         });
 
         // ============================================================
-        // VUE 1 : PLANCHE DE BD
+        // VUE 1 : LIVRE / PLANCHE DE BD
         // ============================================================
         const comicModal = document.getElementById('comic-modal');
         const comicTitle = document.getElementById('comic-title');
@@ -621,11 +680,9 @@
                     <img src="${photo.src}" alt="${photo.title}" loading="lazy"
                          class="w-full h-full object-cover block"
                          onerror="this.src='https://placehold.co/800x600/2d0b10/cbb6b9?text=${encodeURIComponent(photo.title)}'">
-                    <!-- Numéro de case façon BD -->
                     <span class="absolute top-3 left-3 bg-offwhite text-anthracite font-mono text-[11px] font-semibold px-2 py-0.5 shadow">
                         #${idx + 1}
                     </span>
-                    <!-- Cartouche titre en bas -->
                     <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between pointer-events-none">
                         <span class="bg-anthracite/90 border border-offwhite/80 text-offwhite text-xs sm:text-sm font-serif px-3 py-1.5 shadow-lg">
                             ${photo.title}
@@ -720,7 +777,6 @@
         document.getElementById('lightbox-next').addEventListener('click', (e) => { e.stopPropagation(); showNextPhoto(); });
         lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
-        // Navigation clavier : Échap ferme d'abord la lightbox, puis la planche BD
         document.addEventListener('keydown', (e) => {
             if (!lightbox.classList.contains('hidden')) {
                 if (e.key === 'Escape') closeLightbox();
