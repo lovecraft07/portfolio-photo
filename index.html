@@ -53,6 +53,22 @@
         .album-overlay {
             background: linear-gradient(to top, rgba(31, 6, 9, 0.92) 0%, rgba(31, 6, 9, 0.35) 50%, rgba(31, 6, 9, 0) 100%);
         }
+        /* Style des cases façon bande dessinée */
+        .comic-panel {
+            border: 3px solid #f8f5f2;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+        }
+        .comic-panel:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+        }
+        .comic-panel img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .comic-panel:hover img {
+            transform: scale(1.04);
+        }
     </style>
 </head>
 <body class="bg-anthracite text-offwhite font-sans selection:bg-offwhite selection:text-anthracite">
@@ -96,7 +112,7 @@
             Capturer la lumière,<br class="hidden sm:inline" /> suspendre l'instant.
         </h1>
         <p class="text-muted text-sm sm:text-base max-w-xl mx-auto font-light leading-relaxed">
-            Sélectionnez un album pour parcourir l'ensemble des photographies de chaque destination.
+            Cliquez sur une destination pour ouvrir sa planche photo façon bande dessinée.
         </p>
     </section>
 
@@ -294,53 +310,75 @@
         </div>
     </footer>
 
-    <!-- Lightbox Album (Visionneuse plein écran avec miniatures de l'album) -->
-    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-anthracite/96 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 opacity-0 transition-opacity duration-300">
+    <!-- VUE 1 : PLANCHE BD DE L'ALBUM (s'ouvre quand on clique sur un album) -->
+    <div id="comic-modal" class="fixed inset-0 z-40 hidden bg-anthracite/98 backdrop-blur-xl overflow-y-auto opacity-0 transition-opacity duration-300">
+        <!-- Barre du haut sticky -->
+        <div class="sticky top-0 z-20 bg-anthracite/90 backdrop-blur-md border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                <div>
+                    <p id="comic-location" class="text-[11px] uppercase tracking-[0.25em] text-muted">Destination</p>
+                    <h2 id="comic-title" class="font-serif text-2xl sm:text-3xl text-offwhite leading-tight">Album</h2>
+                </div>
+                <button id="comic-close" class="px-4 py-2 rounded-full bg-surfaceLight border border-white/20 text-offwhite hover:bg-offwhite hover:text-anthracite text-xs uppercase tracking-widest flex items-center gap-2 transition-all">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Fermer</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Grille de la planche BD -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <p class="text-xs text-muted mb-6 flex items-center gap-2">
+                <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
+                <span id="comic-subtitle">Cliquez sur une case pour l'ouvrir en plein écran.</span>
+            </p>
+            <div id="comic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[260px]">
+                <!-- Injecté par JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- VUE 2 : LIGHTBOX PLEIN ÉCRAN (s'ouvre quand on clique sur une case de la BD) -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 opacity-0 transition-opacity duration-300">
         <!-- Barre du haut -->
         <div class="flex items-center justify-between w-full max-w-7xl mx-auto z-10">
             <div>
                 <p id="lightbox-album-name" class="text-[11px] uppercase tracking-[0.2em] text-muted">Album</p>
                 <div class="text-xs text-offwhite font-medium" id="lightbox-counter">1 / 1</div>
             </div>
-            <button id="lightbox-close" class="p-2.5 rounded-full bg-surfaceLight/80 text-offwhite hover:bg-white hover:text-anthracite transition-all" aria-label="Fermer (Échap)">
+            <button id="lightbox-close" class="p-2.5 rounded-full bg-surfaceLight/90 text-offwhite hover:bg-white hover:text-anthracite transition-all" aria-label="Fermer (Échap)">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
         <!-- Photo principale + flèches -->
         <div class="relative flex-1 flex items-center justify-center my-4 min-h-0 w-full max-w-7xl mx-auto">
-            <button id="lightbox-prev" class="absolute left-0 sm:left-4 z-10 p-3 rounded-full bg-surfaceLight/70 text-offwhite hover:bg-offwhite hover:text-anthracite transition-all backdrop-blur-md" aria-label="Précédent">
+            <button id="lightbox-prev" class="absolute left-0 sm:left-4 z-10 p-3 rounded-full bg-surfaceLight/80 text-offwhite hover:bg-offwhite hover:text-anthracite transition-all backdrop-blur-md" aria-label="Précédent">
                 <i data-lucide="chevron-left" class="w-6 h-6"></i>
             </button>
 
-            <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl select-none transition-opacity duration-300">
+            <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full object-contain border-2 border-offwhite/90 rounded shadow-2xl select-none transition-opacity duration-300">
 
-            <button id="lightbox-next" class="absolute right-0 sm:right-4 z-10 p-3 rounded-full bg-surfaceLight/70 text-offwhite hover:bg-offwhite hover:text-anthracite transition-all backdrop-blur-md" aria-label="Suivant">
+            <button id="lightbox-next" class="absolute right-0 sm:right-4 z-10 p-3 rounded-full bg-surfaceLight/80 text-offwhite hover:bg-offwhite hover:text-anthracite transition-all backdrop-blur-md" aria-label="Suivant">
                 <i data-lucide="chevron-right" class="w-6 h-6"></i>
             </button>
         </div>
 
-        <!-- Infos + EXIF + Bandeau des miniatures de l'album -->
-        <div class="w-full max-w-5xl mx-auto space-y-3">
-            <div id="lightbox-thumbs" class="flex items-center justify-center gap-2 overflow-x-auto pb-1">
-                <!-- Injecté par JS -->
+        <!-- Infos + EXIF -->
+        <div class="w-full max-w-4xl mx-auto bg-surface/90 border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-md">
+            <div>
+                <h3 id="lightbox-title" class="font-serif text-lg sm:text-xl text-offwhite">Titre</h3>
+                <p id="lightbox-location" class="text-xs text-muted flex items-center gap-1.5 mt-0.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    <span>Lieu</span>
+                </p>
             </div>
-
-            <div class="bg-surface/90 border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-md">
-                <div>
-                    <h3 id="lightbox-title" class="font-serif text-lg sm:text-xl text-offwhite">Titre</h3>
-                    <p id="lightbox-location" class="text-xs text-muted flex items-center gap-1.5 mt-0.5">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-                        <span>Lieu</span>
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-muted font-mono bg-anthracite/70 px-4 py-2.5 rounded-xl border border-white/10">
-                    <span class="flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5 text-offwhite/70"></i><span id="exif-camera">Nikon D7100</span></span>
-                    <span id="exif-lens">18-105mm</span>
-                    <span id="exif-aperture">f/5.6</span>
-                    <span id="exif-shutter">1/250s</span>
-                    <span id="exif-iso">ISO 100</span>
-                </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-muted font-mono bg-anthracite/70 px-4 py-2.5 rounded-xl border border-white/10">
+                <span class="flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5 text-offwhite/70"></i><span id="exif-camera">Nikon D7100</span></span>
+                <span id="exif-lens">18-105mm</span>
+                <span id="exif-aperture">f/5.6</span>
+                <span id="exif-shutter">1/250s</span>
+                <span id="exif-iso">ISO 100</span>
             </div>
         </div>
     </div>
@@ -351,9 +389,8 @@
 
         // ============================================================
         // TES ALBUMS (reliés aux fichiers dans ton dossier images/)
-        // Pour ajouter d'autres photos à une ville, ajoute simplement
-        // un nouveau bloc { title: "...", src: "images/...", exif: {...} }
-        // dans le tableau "photos" de la ville correspondante.
+        // Pour ajouter d'autres photos dans la planche BD d'une ville,
+        // ajoute simplement un nouveau bloc dans le tableau "photos".
         // ============================================================
         const albums = [
             {
@@ -449,7 +486,6 @@
         let currentAlbum = null;
         let currentPhotoIndex = 0;
 
-        // Remplissage automatique des menus déroulants
         function populateFilters() {
             const locations = [...new Set(albums.map(a => a.location))].sort();
             const years = [...new Set(albums.map(a => a.year))].sort((a, b) => b - a);
@@ -475,7 +511,6 @@
             });
         }
 
-        // Création d'une carte album (toutes en aspect-[4/3] identique)
         function createAlbumCard(album, index) {
             const wrapper = document.createElement('div');
             wrapper.className = 'album-card';
@@ -491,7 +526,7 @@
                          onerror="this.src='https://placehold.co/800x600/2d0b10/cbb6b9?text=${encodeURIComponent(album.title)}'">
 
                     <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-anthracite/80 backdrop-blur-md border border-white/15 text-[11px] text-offwhite flex items-center gap-1.5">
-                        <i data-lucide="layers" class="w-3 h-3"></i>
+                        <i data-lucide="layout-grid" class="w-3 h-3"></i>
                         <span>${countLabel}</span>
                     </div>
 
@@ -506,11 +541,10 @@
                 </div>
             `;
 
-            wrapper.addEventListener('click', () => openAlbumLightbox(album));
+            wrapper.addEventListener('click', () => openComicView(album));
             return wrapper;
         }
 
-        // Section Récents (les 3 derniers albums)
         function renderRecents() {
             const recents = [...albums]
                 .sort((a, b) => new Date(b.date) - new Date(a.date))
@@ -521,7 +555,6 @@
             lucide.createIcons();
         }
 
-        // Grille complète filtrée et triée
         function renderAlbums() {
             const loc = filterLocation.value;
             const yr = filterYear.value;
@@ -557,37 +590,82 @@
             el.addEventListener('change', renderAlbums);
         });
 
-        // Lightbox Album
+        // ============================================================
+        // VUE 1 : PLANCHE DE BD
+        // ============================================================
+        const comicModal = document.getElementById('comic-modal');
+        const comicTitle = document.getElementById('comic-title');
+        const comicLocation = document.getElementById('comic-location');
+        const comicSubtitle = document.getElementById('comic-subtitle');
+        const comicGrid = document.getElementById('comic-grid');
+
+        function openComicView(album) {
+            currentAlbum = album;
+            comicTitle.textContent = album.title;
+            comicLocation.textContent = `${album.location} · ${album.year}`;
+            comicSubtitle.textContent = `${album.photos.length} case${album.photos.length > 1 ? 's' : ''} — cliquez sur une photo pour l'ouvrir en plein écran.`;
+
+            comicGrid.innerHTML = '';
+            album.photos.forEach((photo, idx) => {
+                const panel = document.createElement('div');
+                // Effet de rythme façon planche de BD sur grand écran
+                let spanClass = '';
+                if (idx === 0 && album.photos.length >= 2) {
+                    spanClass = 'lg:col-span-2 lg:row-span-2';
+                } else if (idx % 5 === 3) {
+                    spanClass = 'sm:col-span-2';
+                }
+
+                panel.className = `comic-panel relative overflow-hidden bg-surface cursor-pointer group ${spanClass}`;
+                panel.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.title}" loading="lazy"
+                         class="w-full h-full object-cover block"
+                         onerror="this.src='https://placehold.co/800x600/2d0b10/cbb6b9?text=${encodeURIComponent(photo.title)}'">
+                    <!-- Numéro de case façon BD -->
+                    <span class="absolute top-3 left-3 bg-offwhite text-anthracite font-mono text-[11px] font-semibold px-2 py-0.5 shadow">
+                        #${idx + 1}
+                    </span>
+                    <!-- Cartouche titre en bas -->
+                    <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between pointer-events-none">
+                        <span class="bg-anthracite/90 border border-offwhite/80 text-offwhite text-xs sm:text-sm font-serif px-3 py-1.5 shadow-lg">
+                            ${photo.title}
+                        </span>
+                    </div>
+                `;
+                panel.addEventListener('click', () => openLightbox(idx));
+                comicGrid.appendChild(panel);
+            });
+
+            comicModal.classList.remove('hidden');
+            setTimeout(() => comicModal.classList.remove('opacity-0'), 10);
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeComicView() {
+            comicModal.classList.add('opacity-0');
+            setTimeout(() => {
+                comicModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        document.getElementById('comic-close').addEventListener('click', closeComicView);
+
+        // ============================================================
+        // VUE 2 : LIGHTBOX PLEIN ÉCRAN
+        // ============================================================
         const lightbox = document.getElementById('lightbox');
         const lightboxAlbumName = document.getElementById('lightbox-album-name');
         const lightboxCounter = document.getElementById('lightbox-counter');
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxTitle = document.getElementById('lightbox-title');
         const lightboxLocation = document.getElementById('lightbox-location').querySelector('span');
-        const lightboxThumbs = document.getElementById('lightbox-thumbs');
         const exifCamera = document.getElementById('exif-camera');
         const exifLens = document.getElementById('exif-lens');
         const exifAperture = document.getElementById('exif-aperture');
         const exifShutter = document.getElementById('exif-shutter');
         const exifIso = document.getElementById('exif-iso');
-
-        function renderThumbs() {
-            lightboxThumbs.innerHTML = '';
-            if (!currentAlbum || currentAlbum.photos.length <= 1) return;
-
-            currentAlbum.photos.forEach((p, idx) => {
-                const thumb = document.createElement('button');
-                thumb.className = `w-14 h-10 rounded-md overflow-hidden border-2 flex-shrink-0 transition-all ${
-                    idx === currentPhotoIndex ? 'border-offwhite opacity-100 scale-105' : 'border-transparent opacity-50 hover:opacity-90'
-                }`;
-                thumb.innerHTML = `<img src="${p.src}" alt="${p.title}" class="w-full h-full object-cover">`;
-                thumb.addEventListener('click', () => {
-                    currentPhotoIndex = idx;
-                    updateLightboxContent();
-                });
-                lightboxThumbs.appendChild(thumb);
-            });
-        }
 
         function updateLightboxContent() {
             if (!currentAlbum) return;
@@ -608,24 +686,20 @@
                 exifShutter.textContent = photo.exif.shutter;
                 exifIso.textContent = photo.exif.iso;
                 lightboxImg.style.opacity = '1';
-                renderThumbs();
             }, 120);
         }
 
-        function openAlbumLightbox(album) {
-            currentAlbum = album;
-            currentPhotoIndex = 0;
+        function openLightbox(index) {
+            currentPhotoIndex = index;
             updateLightboxContent();
             lightbox.classList.remove('hidden');
             setTimeout(() => lightbox.classList.remove('opacity-0'), 10);
-            document.body.style.overflow = 'hidden';
         }
 
         function closeLightbox() {
             lightbox.classList.add('opacity-0');
             setTimeout(() => {
                 lightbox.classList.add('hidden');
-                document.body.style.overflow = '';
             }, 300);
         }
 
@@ -646,11 +720,15 @@
         document.getElementById('lightbox-next').addEventListener('click', (e) => { e.stopPropagation(); showNextPhoto(); });
         lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
+        // Navigation clavier : Échap ferme d'abord la lightbox, puis la planche BD
         document.addEventListener('keydown', (e) => {
-            if (lightbox.classList.contains('hidden')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') showPrevPhoto();
-            if (e.key === 'ArrowRight') showNextPhoto();
+            if (!lightbox.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showPrevPhoto();
+                if (e.key === 'ArrowRight') showNextPhoto();
+            } else if (!comicModal.classList.contains('hidden') && e.key === 'Escape') {
+                closeComicView();
+            }
         });
 
         // Menu Mobile
